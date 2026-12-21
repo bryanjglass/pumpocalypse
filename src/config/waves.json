@@ -1,0 +1,27 @@
+{
+  "prepTime": 20,
+  "baseCount": 8,
+  "countPerWave": 3.5,
+  "countGrowth": 1.04,
+  "hpGrowth": 0.08,
+  "damageGrowth": 0.03,
+  "speedGrowth": 0.006,
+  "maxSpeedBonus": 0.35,
+  "spawnInterval": 1.5,
+  "spawnIntervalDecay": 0.92,
+  "spawnIntervalMin": 0.22,
+  "maxAlive": 80,
+  "bossEvery": 5,
+  "boss": "tank",
+  "extremeFrom": 20,
+  "extremeHpBonus": 0.06,
+  "waveClearBonus": 50,
+  "waveClearBonusPerWave": 10,
+  "types": [
+    { "id": "grunt", "from": 1, "weight": 10, "weightPerWave": 0 },
+    { "id": "runner", "from": 2, "weight": 3, "weightPerWave": 0.25 },
+    { "id": "brute", "from": 6, "weight": 1.2, "weightPerWave": 0.08 },
+    { "id": "spitter", "from": 6, "weight": 2, "weightPerWave": 0.1 },
+    { "id": "boomer", "from": 11, "weight": 2, "weightPerWave": 0.12 }
+  ]
+}
