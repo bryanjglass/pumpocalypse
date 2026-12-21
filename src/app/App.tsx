@@ -44,8 +44,13 @@ export function App() {
       } else audio.resume();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' && e.key.toLowerCase() !== 'p') return;
       const s = useGameStore.getState().screen;
+      if (e.key.toLowerCase() === 'm' && s === 'playing') {
+        const st = useGameStore.getState();
+        st.updateSettings({ minimap: !st.settings.minimap });
+        return;
+      }
+      if (e.key !== 'Escape' && e.key.toLowerCase() !== 'p') return;
       if (s === 'playing') pause();
       else if (s === 'paused') getScene()?.resume();
     };

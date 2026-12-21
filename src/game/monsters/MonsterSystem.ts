@@ -47,7 +47,7 @@ export class MonsterSystem {
     m.radius = def.radius;
     m.heading = Math.atan2(this.g.map.store.y - y, this.g.map.store.x - x);
     m.attackCd = 0.5 + Math.random() * 0.5;
-    m.chill = m.frozenT = m.burnT = m.burnDps = m.hitFlash = m.wobble = m.age = 0;
+    m.chill = m.frozenT = m.burnT = m.burnDps = m.hitFlash = m.wobble = m.age = m.attackT = 0;
     m.insideRing = false;
     m.blockedBy = -1;
     m.sprite.setTexture(`m_${type}`).setVisible(true).setDepth(def.boss ? 11 : 10).clearTint().setAlpha(1);
@@ -166,6 +166,7 @@ export class MonsterSystem {
       const def = m.def;
       m.age += dt;
       if (m.hitFlash > 0) m.hitFlash -= dt;
+      if (m.attackT > 0) m.attackT -= dt;
 
       if (m.burnT > 0) {
         m.burnT -= dt;
@@ -261,6 +262,7 @@ export class MonsterSystem {
             const p = g.weapons.spawn('spit', true, m.x + Math.cos(a) * m.radius, m.y + Math.sin(a) * m.radius, a, def.ranged.projectileSpeed, def.ranged.range * 1.3, def.damage * m.damageMult);
             p.structureDamage = def.structureDamage * m.damageMult;
             audio.play('spit');
+            if (shootAt !== pl) m.attackT = 1 / def.attackRate + 0.5;
             m.attackCd = cd;
             m.wobble = 1;
           } else if (def.behavior === 'melee') {
@@ -270,10 +272,12 @@ export class MonsterSystem {
               m.wobble = 1;
             } else if (m.blockedBy >= 0) {
               g.defenses.damageSide(m.blockedBy, def.structureDamage * m.damageMult, m.x, m.y);
+              m.attackT = cd + 0.5;
               m.attackCd = cd;
               m.wobble = 1;
             } else if (atStore) {
               g.damageStation(def.structureDamage * m.damageMult, m.x, m.y);
+              m.attackT = cd + 0.5;
               m.attackCd = cd;
               m.wobble = 1;
             }

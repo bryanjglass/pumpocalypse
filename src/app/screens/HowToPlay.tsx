@@ -11,6 +11,7 @@ const CONTROLS: [string, string, string][] = [
   ['Interact', 'Context button', 'E'],
   ['Start wave early', 'Start button', 'N'],
   ['Pause', 'Pause button', 'Esc'],
+  ['Minimap on/off', 'Settings', 'M'],
 ];
 
 const BLURB: Record<string, string> = {
@@ -34,6 +35,11 @@ export function HowToPlay() {
         <p>
           Kill monsters for cash, then spend it between waves on weapons, ammo, repairs and defenses. Shoot the red
           barrels to blow up groups. Don&apos;t wander too far from the pumps.
+        </p>
+        <p>
+          The <b>minimap</b> shows the whole lot: monsters as dots (pulsing red while they chew on the station or a
+          barricade), your barricades from green to red, and orange arrows at the edges where the next monsters will
+          come from.
         </p>
         <table className="controls">
           <thead>

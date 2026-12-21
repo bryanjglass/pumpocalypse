@@ -26,6 +26,7 @@ npm run dev        # http://localhost:5173
 | Interact (shop door, med and ammo stations) | Context button | E |
 | Start the next wave early | Button under the wave counter | N |
 | Pause | Pause button | Esc |
+| Minimap on/off | Settings | M |
 
 "Auto aim & fire" (Settings) is on by default on touch devices and optional on desktop.
 
@@ -51,6 +52,8 @@ other path with no configuration.
 * **Station upgrades**: repairs, reinforced walls, barricades, auto-turrets, electric fence,
   floodlights, fuel income, medical station and ammo station. Plus body armor, running shoes
   and faster respawns for the survivor.
+* **Minimap** of the whole lot: monsters as dots (pulsing red while they attack the station or a
+  barricade), barricade health, and arrows showing where the next monsters will come from.
 * Explosive fuel barrels, endless waves that keep getting harder, local high scores.
 * Installable PWA that works offline after the first load. No account, no backend.
 
