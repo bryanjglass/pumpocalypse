@@ -23,6 +23,11 @@ export function SettingsPanel() {
         <input type="checkbox" checked={settings.autoAim} onChange={(e) => update({ autoAim: e.target.checked })} />
         <b>{settings.autoAim ? 'On' : 'Off'}</b>
       </label>
+      <label className="setting">
+        <span>Minimap</span>
+        <input type="checkbox" checked={settings.minimap} onChange={(e) => update({ minimap: e.target.checked })} />
+        <b>{settings.minimap ? 'On' : 'Off'}</b>
+      </label>
     </div>
   );
 }

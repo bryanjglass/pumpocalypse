@@ -25,6 +25,8 @@ export class Monster {
   insideRing = false;
   /** Index of the barricade side it is chewing on, or -1. */
   blockedBy = -1;
+  /** Seconds left of "is attacking the station or a barricade" (drives the minimap highlight). */
+  attackT = 0;
   wobble = 0;
   age = 0;
 

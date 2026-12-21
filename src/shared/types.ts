@@ -95,6 +95,7 @@ export interface Settings {
   sfx: number;
   shake: number;
   autoAim: boolean;
+  minimap: boolean;
 }
 
 export interface ScoreEntry {

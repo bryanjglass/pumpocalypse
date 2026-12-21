@@ -7,7 +7,7 @@ export const MAX_SCORES = 10;
 const isTouchDevice = () =>
   typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-export const defaultSettings = (): Settings => ({ music: 0.5, sfx: 0.8, shake: 1, autoAim: isTouchDevice() });
+export const defaultSettings = (): Settings => ({ music: 0.5, sfx: 0.8, shake: 1, autoAim: isTouchDevice(), minimap: true });
 
 function read<T>(key: string): T | null {
   try {

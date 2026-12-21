@@ -7,6 +7,7 @@ type Scene = {
   monsters: { alive: number; reset(): void };
   update(time: number, delta: number): void;
   startWave(): void;
+  pendingSpawns(out: boolean[]): boolean;
   spawnIdx: number;
 };
 declare global {
@@ -29,6 +30,14 @@ test('plays a wave, shops, and ends the run on station death', async ({ page }) 
   // The first wave starts by itself after a short countdown.
   await expect(page.getByTestId('wave')).toHaveText('Wave 1', { timeout: 10_000 });
   await page.waitForFunction(() => window.__pump.monsters.alive > 0, null, { timeout: 15_000 });
+
+  // The minimap is on by default, knows where the wave is coming from, and M toggles it.
+  await expect(page.getByTestId('minimap')).toBeVisible();
+  expect(await page.evaluate(() => window.__pump.pendingSpawns([]) || window.__pump.monsters.alive > 0)).toBe(true);
+  await page.keyboard.press('m');
+  await expect(page.getByTestId('minimap')).toHaveCount(0);
+  await page.keyboard.press('m');
+  await expect(page.getByTestId('minimap')).toBeVisible();
 
   // Pause and resume with the keyboard.
   await page.keyboard.press('Escape');

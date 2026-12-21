@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { getScene } from '../../game/createGame';
+import { Minimap } from '../components/Minimap';
 import { TouchControls } from '../components/TouchControls';
 import { useGameStore } from '../stores/gameStore';
 
@@ -21,6 +22,7 @@ export function Hud() {
   const hud = useGameStore((s) => s.hud);
   const touch = useGameStore((s) => s.touch);
   const screen = useGameStore((s) => s.screen);
+  const showMinimap = useGameStore((s) => s.settings.minimap);
   const playing = screen === 'playing';
 
   // Flash the screen edges red when the player loses health.
@@ -37,6 +39,8 @@ export function Hud() {
       {hurt > 0 && <div key={hurt} className="hurt-flash" />}
       {playing && touch && <TouchControls interact={hud.interact} dodge={hud.dodge} reload={hud.reload} />}
 
+      {showMinimap && <Minimap />}
+
       <div className="hud-top">
         <div className="hud-bars">
           <Bar label="⛽ Station" value={hud.stationHp} max={hud.stationMaxHp} kind="station" alert={hud.stationAlert} />
@@ -49,7 +53,7 @@ export function Hud() {
           {hud.phase === 'combat' && <div className="wave-sub">{hud.remaining} monsters left</div>}
           {hud.phase === 'prep' && playing && (
             <button className="wave-go" onClick={() => scene?.startWave()}>
-              Next wave in {Math.max(0, Math.ceil(hud.prepT))}s · start now{touch ? '' : ' (N)'}
+              {touch ? `Start wave · ${Math.max(0, Math.ceil(hud.prepT))}s` : `Next wave in ${Math.max(0, Math.ceil(hud.prepT))}s · start now (N)`}
             </button>
           )}
           {hud.boss !== null && (

@@ -100,6 +100,7 @@ export class GameScene extends Phaser.Scene {
 
   toMenu() {
     this.mode = 'idle';
+    this.plan = null;
     this.monsters.reset();
     this.weapons.reset();
     this.fx.reset();
@@ -132,7 +133,7 @@ export class GameScene extends Phaser.Scene {
     this.prepT = 4;
     this.shopT = -1;
     this.overT = -1;
-    this.plan = null;
+    this.prepareWave(1);
     this.showBanner('Defend the station!', 'They come at nightfall');
     audio.unlock();
     audio.startMusic();
@@ -214,18 +215,36 @@ export class GameScene extends Phaser.Scene {
     if (this.mode !== 'prep') return;
     const run = this.run;
     run.wave++;
-    this.plan = buildWave(run.wave, WAVES, this.map.spawns.length);
-    this.spawnIdx = 0;
+    if (this.plan?.wave !== run.wave) this.prepareWave(run.wave);
+    const plan = this.plan!;
     this.waveT = 0;
     this.shopT = -1;
     this.mode = 'combat';
     this.defenses.onWaveStart();
     audio.intense = true;
-    const fresh = this.plan.introduces.map((id) => MONSTER_BY_ID[id]?.name).filter(Boolean);
-    const sub = this.plan.isBoss ? 'Boss incoming!' : fresh.length ? `New: ${fresh.join(' & ')}s` : '';
+    const fresh = plan.introduces.map((id) => MONSTER_BY_ID[id]?.name).filter(Boolean);
+    const sub = plan.isBoss ? 'Boss incoming!' : fresh.length ? `New: ${fresh.join(' & ')}s` : '';
     this.showBanner(`Wave ${run.wave}`, sub);
-    audio.play(this.plan.isBoss ? 'boss' : 'wave');
+    audio.play(plan.isBoss ? 'boss' : 'wave');
     this.syncHud();
+  }
+
+  /**
+   * Builds the spawn schedule ahead of time, so the minimap can show where the
+   * next wave will come from while the player is still preparing.
+   */
+  private prepareWave(wave: number) {
+    this.plan = buildWave(wave, WAVES, this.map.spawns.length);
+    this.spawnIdx = 0;
+  }
+
+  /** Marks which of the map's spawn points still have monsters queued. Returns true if any do. */
+  pendingSpawns(out: boolean[]) {
+    out.fill(false);
+    if (!this.plan || (this.mode !== 'combat' && this.mode !== 'prep')) return false;
+    const spawns = this.plan.spawns;
+    for (let i = this.spawnIdx; i < spawns.length; i++) out[spawns[i].spawn] = true;
+    return this.spawnIdx < spawns.length;
   }
 
   private updateWave(dt: number) {
@@ -247,6 +266,7 @@ export class GameScene extends Phaser.Scene {
     // A breather: patch the survivor up between waves.
     if (this.player.alive) this.player.hp = this.player.maxHp;
     this.mode = 'prep';
+    this.prepareWave(run.wave + 1);
     this.prepT = WAVES.prepTime;
     this.shopT = 1.8;
     audio.intense = false;
